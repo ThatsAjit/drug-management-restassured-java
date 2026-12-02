@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["meta", "results"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "object",
+          "required": ["skip", "limit", "total"],
+          "properties": {
+            "skip": { "type": "integer" },
+            "limit": { "type": "integer" },
+            "total": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "effective_time", "openfda"],
+        "properties": {
+          "id": { "type": "string" },
+          "effective_time": { "type": "string" },
+          "openfda": {
+            "type": "object",
+            "properties": {
+              "brand_name": { "type": "array", "items": { "type": "string" } },
+              "generic_name": { "type": "array", "items": { "type": "string" } },
+              "manufacturer_name": { "type": "array", "items": { "type": "string" } },
+              "route": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["meta", "results"],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["product_ndc", "generic_name", "labeler_name", "dosage_form", "product_type"],
+        "properties": {
+          "product_ndc": { "type": "string", "pattern": "^[0-9]{4,5}-[0-9]{3,4}$" },
+          "generic_name": { "type": "string" },
+          "labeler_name": { "type": "string" },
+          "brand_name": { "type": "string" },
+          "dosage_form": { "type": "string" },
+          "route": { "type": "array", "items": { "type": "string" } },
+          "product_type": { "type": "string" },
+          "active_ingredients": {
+            "type": "array",
+            "items": { "type": "object", "required": ["name", "strength"] }
+          }
+        }
+      }
+    }
+  }
+}
