@@ -21,7 +21,7 @@ transcript is attached to the Cucumber report.
 
 Matching UI frameworks for the drug-management domain: `drug-management-selenium-java` and `drug-management-playwright-dotnet`.
 
-## Features and scenarios (14)
+## Features and scenarios (18)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -36,6 +36,10 @@ Matching UI frameworks for the drug-management domain: `drug-management-selenium
 | ndc | A product can be looked up by its exact product NDC |
 | ndc | Searching the NDC directory by generic name returns that ingredient |
 | ndc | An unknown product NDC returns 404 |
+| events (`@events`) | Reports for a drug name that drug and carry reactions |
+| events | Serious reports can be filtered |
+| events | Reports can be counted by reaction, most frequent first |
+| events | An unknown drug has no reports |
 | ai-assisted (`@ai`) | A brand name read through a legacy path is healed from the intent |
 | ai-assisted | Two legacy metadata paths are healed and the values still make sense |
 | ai-assisted | A healed path is cached and reused instead of being healed again |
@@ -90,7 +94,7 @@ src/test/java/com/pharmacy/api/bdd/
   support/ScenarioContext.java     services, last response, remembered NDC
   runners/TestRunner.java          Cucumber + TestNG runner
 src/test/resources/
-  features/                        labels, ndc, ai-assisted
+  features/                        labels, ndc, events, ai-assisted
   schemas/                         label-search, ndc-search
   config.properties
 ```

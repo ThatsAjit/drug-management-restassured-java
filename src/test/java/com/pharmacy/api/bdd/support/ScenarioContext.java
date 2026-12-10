@@ -13,6 +13,11 @@ public class ScenarioContext {
     private final ApiClient client = new ApiClient(traffic);
     private final DrugLabelService labels = new DrugLabelService(client);
     private final NdcService ndc = new NdcService(client);
+    private final com.pharmacy.api.services.AdverseEventService events = new com.pharmacy.api.services.AdverseEventService(client);
+
+    public com.pharmacy.api.services.AdverseEventService events() {
+        return events;
+    }
 
     private Response lastResponse;
     private String productNdc;

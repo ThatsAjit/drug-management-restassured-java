@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "required": ["meta", "results"],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["safetyreportid", "receivedate", "patient"],
+        "properties": {
+          "safetyreportid": { "type": "string" },
+          "receivedate": { "type": "string", "pattern": "^[0-9]{8}$" },
+          "serious": { "type": "string" },
+          "patient": {
+            "type": "object",
+            "required": ["drug", "reaction"],
+            "properties": {
+              "drug": { "type": "array", "minItems": 1, "items": { "type": "object", "properties": { "medicinalproduct": { "type": "string" } } } },
+              "reaction": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["reactionmeddrapt"] } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
