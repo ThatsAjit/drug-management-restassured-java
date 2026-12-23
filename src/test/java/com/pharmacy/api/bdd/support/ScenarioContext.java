@@ -14,6 +14,11 @@ public class ScenarioContext {
     private final DrugLabelService labels = new DrugLabelService(client);
     private final NdcService ndc = new NdcService(client);
     private final com.pharmacy.api.services.AdverseEventService events = new com.pharmacy.api.services.AdverseEventService(client);
+    private final com.pharmacy.api.services.RecallService recalls = new com.pharmacy.api.services.RecallService(client);
+
+    public com.pharmacy.api.services.RecallService recalls() {
+        return recalls;
+    }
 
     public com.pharmacy.api.services.AdverseEventService events() {
         return events;

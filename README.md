@@ -21,7 +21,7 @@ transcript is attached to the Cucumber report.
 
 Matching UI frameworks for the drug-management domain: `drug-management-selenium-java` and `drug-management-playwright-dotnet`.
 
-## Features and scenarios (18)
+## Features and scenarios (26)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -43,6 +43,14 @@ Matching UI frameworks for the drug-management domain: `drug-management-selenium
 | ai-assisted (`@ai`) | A brand name read through a legacy path is healed from the intent |
 | ai-assisted | Two legacy metadata paths are healed and the values still make sense |
 | ai-assisted | A healed path is cached and reused instead of being healed again |
+| recalls (`@recalls`) | Class I recalls are all Class I and carry a recall number |
+| recalls | Recalls can be counted by classification |
+| recalls | Recalls can be counted by status |
+| recalls | Recalls reported in a date window fall inside it |
+| recalls | Classification and status filters combine |
+| recalls | The newest recalls come first when sorted by report date |
+| recalls | A recall can be fetched by its recall number |
+| recalls | A recalling firm with no recalls returns 404 |
 
 Offline, the legacy paths heal to `results[0].openfda.brand_name`, `meta.results.limit`,
 `meta.results.total` and `results[0].openfda.manufacturer_name`.

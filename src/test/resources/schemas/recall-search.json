@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Drug recall search",
+  "type": "object",
+  "required": ["meta", "results"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "object",
+          "required": ["skip", "limit", "total"],
+          "properties": {
+            "skip": { "type": "integer" },
+            "limit": { "type": "integer" },
+            "total": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["recall_number", "classification", "status", "report_date", "recalling_firm", "reason_for_recall", "product_description"],
+        "properties": {
+          "recall_number": { "type": "string" },
+          "classification": { "enum": ["Class I", "Class II", "Class III", "Not Yet Classified"] },
+          "status": { "enum": ["Ongoing", "Terminated", "Completed"] },
+          "report_date": { "type": "string", "pattern": "^[0-9]{8}$" },
+          "recalling_firm": { "type": "string" },
+          "reason_for_recall": { "type": "string" },
+          "product_description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
